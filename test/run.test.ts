@@ -82,7 +82,7 @@ test("demo page serves and runs the demo files", async () => {
   try {
     const page = await fetch(`http://127.0.0.1:${port}/`).then((x) => x.text());
     assert.ok(page.includes("<title>OJ Recon</title>"));
-    assert.ok(!page.includes("—"));
+    assert.ok(!page.includes("\u2014"));
     const files = await fetch(`http://127.0.0.1:${port}/api/demo-files`).then((x) => x.json()) as { bank: string; ledger: string; settings: string };
     const res = await fetch(`http://127.0.0.1:${port}/api/run`, { method: "POST", body: JSON.stringify(files) }).then((x) => x.json()) as { result: { totals: { holds: boolean }; matches: unknown[] } };
     assert.ok(res.result.totals.holds);
