@@ -6,7 +6,7 @@ OJ Recon matches bank statement lines to ledger entries and lists every mismatch
 
 ```
  bank.csv ──┐
-            ├─▶ [1 Read]──▶ [2 Type]──▶ [3 Passes 1..5]──▶ [4 Resolve groups]──▶ [5 Report]
+            ├─▶ [1 Read]──▶ [2 Type]──▶ [3 Passes 1..4]──▶ [4 Resolve groups]──▶ [5 Report]
  ledger.csv ┘     code        code         code               code, model           code
                                               │                    ▲
                                               └── ambiguous ───────┘
@@ -18,24 +18,23 @@ OJ Recon matches bank statement lines to ledger entries and lists every mismatch
 |---|---|---|---|---|
 | 1 Read | Each CSV row is read with its file name and line number. Headers are mapped by a column map (default names, or a map file). | `src/csv.ts`, `src/ingest.ts` | memory, raw files kept untouched | none |
 | 2 Type | Amounts become integer minor units with an ISO currency (`{ minor: 123456, currency: "USD" }`), parsed from the text without floating point. Dates become ISO `YYYY-MM-DD` using the date format the user states; an ambiguous format is never guessed. Debit and credit columns, `(1,234.56)` negatives and thousands separators are handled. A row that fails typing is reported as a rejected row with its line, never dropped. | `src/money.ts`, `src/dates.ts`, `src/ingest.ts` | memory | none |
-| 3 Passes | Five passes over the rows still open, in order. Each pass makes proposals (a set of bank rows, a set of ledger rows) that satisfy its typed rule. | `src/passes.ts` | memory | none |
+| 3 Passes | Four passes over the rows still open, in order. Each pass makes proposals (a set of bank rows, a set of ledger rows) that satisfy its typed rule. | `src/passes.ts` | memory | none |
 | 4 Resolve | Proposals that share a row form a group. A group with one way to cover the most rows is accepted by code. A group with several equal ways is ambiguous: with the model on, the model picks options and code re-checks every pick; with the model off, the rows are reported as "needs review" with every option listed. | `src/resolve.ts`, `src/model.ts` | memory | Claude Opus 5.5 (only for ambiguous groups) |
 | 5 Report | Writes `matches.json` (typed), `mismatches.csv` (one line per mismatch row) and `report.md` (plain words). Totals are recomputed from the rows and checked: bank total = matched bank + open bank; same for the ledger. | `src/report.ts` | output folder | none |
 | 6 Trace | Every step writes one JSON line: step, pass, inputs and outputs counts, schema checks, the model, tokens and cost of each call. | `src/trace.ts` | `trace.jsonl` in the output folder | none |
 
-## 2. The five passes (all typed, no words read)
+## 2. The four passes (all typed, no words read)
 
 Every pass compares only rows of the same currency and the same sign (money in with money in, money out with money out), and only rows not taken by an earlier pass.
 
 | Pass | Rule | Example |
 |---|---|---|
-| 1 exact | bank amount = ledger amount, same date | bank 2026-03-04 -1,200.00 USD, ledger 2026-03-04 -1,200.00 USD |
-| 2 tolerance | amounts differ by at most `amount_tolerance_minor`, dates by at most `date_window_days` | bank posts 2 days after the ledger date |
-| 3 groups | one bank line = sum of 2 to `max_group_size` ledger entries (one-to-many), or one ledger entry = sum of several bank lines (many-to-one), all dates within the window, sum within the amount tolerance | a batch deposit of three customer receipts |
-| 4 difference | one bank line and one ledger entry with the difference at most `difference_max_pct` of the ledger amount, dates within the window. Accepted as a match WITH a typed difference, and listed as a mismatch (fee, short payment or bank charge) | card settlement 970.00 against a 1,000.00 sale |
-| 5 reversal | two open rows on the same side whose amounts sum to zero, dates within the window | a payment out and its return, neither in the ledger |
+| 1 one-to-one | amounts differ by at most `amount_tolerance_minor` (0 means equal), dates by at most `date_window_days`. Labelled `exact` when the date and amount are the same, `tolerance` otherwise. Exact and tolerance pairs are judged together, so a same-day pair cannot take a row that a near-day pair also needs; that case is a group with two answers (step 4). | bank 2026-03-04 -1,200.00 USD against ledger 2026-03-04; a check that clears 2 days later |
+| 2 groups | one bank line = sum of 2 to `max_group_size` ledger entries (one-to-many), or one ledger entry = sum of several bank lines (many-to-one), all dates within the window, sum within the amount tolerance | a batch deposit of three customer receipts |
+| 3 difference | one bank line and one ledger entry where the bank side is lower (money in arrives smaller, money out leaves larger) by at most `difference_max_pct` of the ledger amount, dates within the window. Accepted as a match WITH a typed difference, and listed as a mismatch (fee, short payment or bank charge) | card settlement 970.00 against a 1,000.00 sale |
+| 4 reversal | two open rows on the same side whose amounts sum to zero, dates within the window | a payment out and its return, neither in the ledger |
 
-Rows left open after the five passes are listed as "in bank, not in ledger" or "in ledger, not in bank". Rows of different currencies never match; currency conversion is not done.
+Rows left open after the four passes are listed as "in bank, not in ledger" or "in ledger, not in bank". Rows of different currencies never match; currency conversion is not done.
 
 ## 3. Resolving a group (step 4)
 

@@ -1,0 +1,31 @@
+{
+  "bank": {
+    "columns": {
+      "id": "TxnId",
+      "date": "Posted",
+      "description": "Details",
+      "debit": "Debit",
+      "credit": "Credit"
+    },
+    "date_format": "DD/MM/YYYY",
+    "currency": "USD"
+  },
+  "ledger": {
+    "columns": {
+      "id": "entry_id",
+      "date": "date",
+      "description": "memo",
+      "counterparty": "counterparty",
+      "reference": "reference",
+      "amount": "amount",
+      "currency": "currency"
+    },
+    "date_format": "YYYY-MM-DD"
+  },
+  "matching": {
+    "date_window_days": 5,
+    "amount_tolerance_minor": 1,
+    "max_group_size": 4,
+    "difference_max_pct": 3.5
+  }
+}

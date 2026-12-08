@@ -1,0 +1,1633 @@
+{
+  "groups": [
+    {
+      "kind": "exact",
+      "bank": [
+        "B0070"
+      ],
+      "ledger": [
+        "L0077"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0061"
+      ],
+      "ledger": [
+        "L0072"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0120"
+      ],
+      "ledger": [
+        "L0128"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0121"
+      ],
+      "ledger": [
+        "L0129"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0048"
+      ],
+      "ledger": [
+        "L0057"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0062"
+      ],
+      "ledger": [
+        "L0073"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0118"
+      ],
+      "ledger": [
+        "L0123"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0010"
+      ],
+      "ledger": [
+        "L0019"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0092"
+      ],
+      "ledger": [
+        "L0095"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0081"
+      ],
+      "ledger": [
+        "L0087"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0112"
+      ],
+      "ledger": [
+        "L0117"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0152"
+      ],
+      "ledger": [
+        "L0163"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0140"
+      ],
+      "ledger": [
+        "L0154"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0122"
+      ],
+      "ledger": [
+        "L0130"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0106"
+      ],
+      "ledger": [
+        "L0114"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0123"
+      ],
+      "ledger": [
+        "L0131"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0153"
+      ],
+      "ledger": [
+        "L0164"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0055"
+      ],
+      "ledger": [
+        "L0064"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0049"
+      ],
+      "ledger": [
+        "L0058"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0029"
+      ],
+      "ledger": [
+        "L0032"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0144"
+      ],
+      "ledger": [
+        "L0159"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0099"
+      ],
+      "ledger": [
+        "L0106"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0160"
+      ],
+      "ledger": [
+        "L0168"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0154"
+      ],
+      "ledger": [
+        "L0165"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0042"
+      ],
+      "ledger": [
+        "L0049"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0001"
+      ],
+      "ledger": [
+        "L0001"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0002"
+      ],
+      "ledger": [
+        "L0008"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0132"
+      ],
+      "ledger": [
+        "L0144"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0113"
+      ],
+      "ledger": [
+        "L0118"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0071"
+      ],
+      "ledger": [
+        "L0078"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0056"
+      ],
+      "ledger": [
+        "L0065"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0114"
+      ],
+      "ledger": [
+        "L0119"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0133"
+      ],
+      "ledger": [
+        "L0145"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0021"
+      ],
+      "ledger": [
+        "L0026"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0093"
+      ],
+      "ledger": [
+        "L0096"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0161"
+      ],
+      "ledger": [
+        "L0169"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0007"
+      ],
+      "ledger": [
+        "L0015"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0003"
+      ],
+      "ledger": [
+        "L0009"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0115"
+      ],
+      "ledger": [
+        "L0120"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0050"
+      ],
+      "ledger": [
+        "L0059"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0030"
+      ],
+      "ledger": [
+        "L0033"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0008"
+      ],
+      "ledger": [
+        "L0016"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0072"
+      ],
+      "ledger": [
+        "L0079"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0036"
+      ],
+      "ledger": [
+        "L0042"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0022"
+      ],
+      "ledger": [
+        "L0027"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0037"
+      ],
+      "ledger": [
+        "L0043"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0124"
+      ],
+      "ledger": [
+        "L0132"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0082"
+      ],
+      "ledger": [
+        "L0088"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0125"
+      ],
+      "ledger": [
+        "L0133"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0094"
+      ],
+      "ledger": [
+        "L0097"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0031"
+      ],
+      "ledger": [
+        "L0034"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0004"
+      ],
+      "ledger": [
+        "L0010"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0073"
+      ],
+      "ledger": [
+        "L0080"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0038"
+      ],
+      "ledger": [
+        "L0044"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0023"
+      ],
+      "ledger": [
+        "L0028"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0083"
+      ],
+      "ledger": [
+        "L0089"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0145"
+      ],
+      "ledger": [
+        "L0160"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0024"
+      ],
+      "ledger": [
+        "L0029"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0134"
+      ],
+      "ledger": [
+        "L0146"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0126"
+      ],
+      "ledger": [
+        "L0134"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0063"
+      ],
+      "ledger": [
+        "L0066"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0015"
+      ],
+      "ledger": [
+        "L0002"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0064"
+      ],
+      "ledger": [
+        "L0045"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0032"
+      ],
+      "ledger": [
+        "L0017"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0155"
+      ],
+      "ledger": [
+        "L0135"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0074"
+      ],
+      "ledger": [
+        "L0067"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0084"
+      ],
+      "ledger": [
+        "L0081"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0135"
+      ],
+      "ledger": [
+        "L0136"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0127"
+      ],
+      "ledger": [
+        "L0121"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0011"
+      ],
+      "ledger": [
+        "L0003"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0085"
+      ],
+      "ledger": [
+        "L0060"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0043"
+      ],
+      "ledger": [
+        "L0035"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0128"
+      ],
+      "ledger": [
+        "L0124"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0051"
+      ],
+      "ledger": [
+        "L0050"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0075"
+      ],
+      "ledger": [
+        "L0068"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0141"
+      ],
+      "ledger": [
+        "L0147"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0012"
+      ],
+      "ledger": [
+        "L0011"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0165"
+      ],
+      "ledger": [
+        "L0170"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0005"
+      ],
+      "ledger": [
+        "L0004"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0016"
+      ],
+      "ledger": [
+        "L0018"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0166"
+      ],
+      "ledger": [
+        "L0171"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0136"
+      ],
+      "ledger": [
+        "L0125"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0095"
+      ],
+      "ledger": [
+        "L0090"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0052"
+      ],
+      "ledger": [
+        "L0036"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0146"
+      ],
+      "ledger": [
+        "L0126"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0025"
+      ],
+      "ledger": [
+        "L0012"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0033"
+      ],
+      "ledger": [
+        "L0020"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0129"
+      ],
+      "ledger": [
+        "L0127"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0076"
+      ],
+      "ledger": [
+        "L0051"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0057"
+      ],
+      "ledger": [
+        "L0037"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0130"
+      ],
+      "ledger": [
+        "L0137"
+      ],
+      "difference_minor": -1
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0096"
+      ],
+      "ledger": [
+        "L0091"
+      ],
+      "difference_minor": -1
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0100"
+      ],
+      "ledger": [
+        "L0107"
+      ],
+      "difference_minor": -1
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0026"
+      ],
+      "ledger": [
+        "L0023"
+      ],
+      "difference_minor": -1
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0162"
+      ],
+      "ledger": [
+        "L0148",
+        "L0161"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0017"
+      ],
+      "ledger": [
+        "L0005",
+        "L0006",
+        "L0013"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0097"
+      ],
+      "ledger": [
+        "L0098",
+        "L0099",
+        "L0100"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0058"
+      ],
+      "ledger": [
+        "L0052",
+        "L0061"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0116"
+      ],
+      "ledger": [
+        "L0101",
+        "L0102",
+        "L0103"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0059"
+      ],
+      "ledger": [
+        "L0053",
+        "L0054"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0101"
+      ],
+      "ledger": [
+        "L0082",
+        "L0092",
+        "L0093",
+        "L0104"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0044"
+      ],
+      "ledger": [
+        "L0030",
+        "L0038",
+        "L0039",
+        "L0046"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0163"
+      ],
+      "ledger": [
+        "L0166",
+        "L0172"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "one_to_many",
+      "bank": [
+        "B0137"
+      ],
+      "ledger": [
+        "L0138",
+        "L0139",
+        "L0140",
+        "L0149"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "many_to_one",
+      "bank": [
+        "B0065",
+        "B0077",
+        "B0086"
+      ],
+      "ledger": [
+        "L0074"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "many_to_one",
+      "bank": [
+        "B0053",
+        "B0060",
+        "B0066"
+      ],
+      "ledger": [
+        "L0062"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "many_to_one",
+      "bank": [
+        "B0013",
+        "B0018",
+        "B0027"
+      ],
+      "ledger": [
+        "L0021"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "many_to_one",
+      "bank": [
+        "B0067",
+        "B0078"
+      ],
+      "ledger": [
+        "L0075"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "many_to_one",
+      "bank": [
+        "B0102",
+        "B0107"
+      ],
+      "ledger": [
+        "L0108"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "many_to_one",
+      "bank": [
+        "B0103",
+        "B0108"
+      ],
+      "ledger": [
+        "L0109"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0034"
+      ],
+      "ledger": [
+        "L0024"
+      ],
+      "difference_minor": -2491
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0014"
+      ],
+      "ledger": [
+        "L0014"
+      ],
+      "difference_minor": -7026
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0142"
+      ],
+      "ledger": [
+        "L0150"
+      ],
+      "difference_minor": -1026
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0006"
+      ],
+      "ledger": [
+        "L0007"
+      ],
+      "difference_minor": -10213
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0035"
+      ],
+      "ledger": [
+        "L0031"
+      ],
+      "difference_minor": -9145
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0138"
+      ],
+      "ledger": [
+        "L0141"
+      ],
+      "difference_minor": -3855
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0045"
+      ],
+      "ledger": [
+        "L0040"
+      ],
+      "difference_minor": -5650
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0087"
+      ],
+      "ledger": [
+        "L0076"
+      ],
+      "difference_minor": -8525
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0156"
+      ],
+      "ledger": [
+        "L0155"
+      ],
+      "difference_minor": -6942
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0079"
+      ],
+      "ledger": [
+        "L0069"
+      ],
+      "difference_minor": -5255
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0088"
+      ],
+      "ledger": [
+        "L0083"
+      ],
+      "difference_minor": -3136
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0080"
+      ],
+      "ledger": [
+        "L0070"
+      ],
+      "difference_minor": -4793
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0167"
+      ],
+      "ledger": [
+        "L0173"
+      ],
+      "difference_minor": -1500
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0046"
+      ],
+      "ledger": [
+        "L0055"
+      ],
+      "difference_minor": -1500
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0143"
+      ],
+      "ledger": [
+        "L0151"
+      ],
+      "difference_minor": -2500
+    },
+    {
+      "kind": "amount_difference",
+      "bank": [
+        "B0047"
+      ],
+      "ledger": [
+        "L0056"
+      ],
+      "difference_minor": -2500
+    },
+    {
+      "kind": "reversal_pair_bank",
+      "bank": [
+        "B0028",
+        "B0039"
+      ],
+      "ledger": [],
+      "difference_minor": 0
+    },
+    {
+      "kind": "reversal_pair_bank",
+      "bank": [
+        "B0164",
+        "B0169"
+      ],
+      "ledger": [],
+      "difference_minor": 0
+    },
+    {
+      "kind": "reversal_pair_bank",
+      "bank": [
+        "B0009",
+        "B0019"
+      ],
+      "ledger": [],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0054"
+      ],
+      "ledger": [
+        "L0063"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0131"
+      ],
+      "ledger": [
+        "L0142"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "B0158"
+      ],
+      "ledger": [
+        "L0167"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "reversal_pair_ledger",
+      "bank": [],
+      "ledger": [
+        "L0025",
+        "L0047"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "reversal_pair_ledger",
+      "bank": [],
+      "ledger": [
+        "L0115",
+        "L0116"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0168"
+      ],
+      "ledger": [
+        "L0156"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0147"
+      ],
+      "ledger": [
+        "L0174"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0098"
+      ],
+      "ledger": [
+        "L0071"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0069"
+      ],
+      "ledger": [
+        "L0094"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0119"
+      ],
+      "ledger": [
+        "L0105"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0104"
+      ],
+      "ledger": [
+        "L0122"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0040"
+      ],
+      "ledger": [
+        "L0022"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0020"
+      ],
+      "ledger": [
+        "L0041"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0109"
+      ],
+      "ledger": [
+        "L0084"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0089"
+      ],
+      "ledger": [
+        "L0110"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0110"
+      ],
+      "ledger": [
+        "L0085"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0090"
+      ],
+      "ledger": [
+        "L0111"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0111"
+      ],
+      "ledger": [
+        "L0086"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0091"
+      ],
+      "ledger": [
+        "L0112"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0159"
+      ],
+      "ledger": [
+        "L0143"
+      ],
+      "difference_minor": 0
+    },
+    {
+      "kind": "tolerance",
+      "bank": [
+        "B0139"
+      ],
+      "ledger": [
+        "L0162"
+      ],
+      "difference_minor": 0
+    }
+  ],
+  "open": [
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0041"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0068"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0105"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0157"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0170"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0171"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0172"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0173"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0174"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0175"
+    },
+    {
+      "kind": "in_bank_not_ledger",
+      "id": "B0176"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0048"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0113"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0175"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0176"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0177"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0178"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0179"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0180"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0181"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0182"
+    },
+    {
+      "kind": "in_ledger_not_bank",
+      "id": "L0183"
+    }
+  ],
+  "review": [
+    "B0148",
+    "B0149",
+    "B0150",
+    "B0151",
+    "L0152",
+    "L0153",
+    "L0157",
+    "L0158"
+  ],
+  "rejected": [
+    {
+      "file": "bank.csv",
+      "line": 118
+    }
+  ]
+}

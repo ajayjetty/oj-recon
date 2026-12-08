@@ -1,0 +1,35 @@
+entry_id,date,counterparty,reference,memo,amount,currency
+L0001,2026-09-03,Pellucid Garden Co,BILL-258,Payment BILL-258,(554.30),USD
+L0002,2026-09-03,Vantry Outfitters,CHK-3288,Payment CHK-3288,"(4,670.14)",USD
+L0003,2026-09-04,Kestrin Labs,INV-1222,Receipt INV-1222,"2,758.80",USD
+L0004,2026-09-04,Ivelle Pharmacy,BILL-259,Payment BILL-259,"(2,248.74)",USD
+L0005,2026-09-04,Card sales,CS-09-04,Card sales 2026-09-04,"3,574.00",USD
+L0006,2026-09-05,Tarnwell Logistics,INV-1221,Receipt INV-1221,810.46,USD
+L0007,2026-09-05,Halvenor Systems,BILL-261,Payment BILL-261,"(1,904.40)",USD
+L0008,2026-09-05,Tarnwell Logistics,INV-1236,Receipt INV-1236,"2,670.96",USD
+L0009,2026-09-06,Selbourne Tiles,INV-1238,Receipt INV-1238,144.77,USD
+L0010,2026-09-07,Brannock & Vale,INV-1239,Receipt INV-1239,144.77,USD
+L0011,2026-09-08,Halvenor Systems,BILL-261,Reversal of BILL-261,"1,904.40",USD
+L0012,2026-09-08,Kestrin Labs,INV-1237,Receipt INV-1237,"2,670.96",USD
+L0013,2026-09-09,Dunmere Freight,BILL-256,Payment BILL-256,"(4,408.75)",USD
+L0014,2026-09-12,Brannock & Vale,INV-1234,Receipt INV-1234,"1,600.50",USD
+L0015,2026-09-14,Dunmere Freight,INV-1223,Receipt INV-1223,"5,547.06",USD
+L0016,2026-09-15,Ivelle Pharmacy,BILL-257,Payment BILL-257,"(2,075.82)",USD
+L0017,2026-09-15,Dunmere Freight,INV-1235,Receipt INV-1235,"1,600.50",USD
+L0018,2026-09-16,Card sales,CS-09-16,Card sales 2026-09-16,"4,993.16",USD
+L0019,2026-09-16,Starbeck Electrical,BILL-260,Payment BILL-260,"(1,103.63)",USD
+L0020,2026-09-17,Selbourne Tiles,INV-1219,Receipt INV-1219,"1,617.36",USD
+L0021,2026-09-17,Fennick Coffee,CHK-3287,Payment CHK-3287,(220.12),USD
+L0022,2026-09-18,Corvane Studio,CHK-3289,Payment CHK-3289,"(1,403.56)",USD
+L0023,2026-09-19,Brannock & Vale,INV-1240,Receipt EUR invoice,617.48,EUR
+L0024,2026-09-21,Ivelle Pharmacy,INV-1220,Receipt INV-1220,"3,881.93",USD
+L0025,2026-09-21,Vantry Outfitters,INV-1227,Receipt INV-1227,"1,090.15",USD
+L0026,2026-09-21,Tolliver Bakery,INV-1228,Receipt INV-1228,486.79,USD
+L0027,2026-09-21,Ashgrove Tooling,INV-1229,Receipt INV-1229,"1,734.43",USD
+L0028,2026-09-21,Quillfeather Supplies,INV-1230,Receipt INV-1230,"1,072.75",USD
+L0029,2026-09-21,Corvane Studio,INV-1233,Receipt INV-1233,"2,245.65",USD
+L0030,2026-09-22,Kestrin Labs,INV-1225,Receipt INV-1225,"1,727.39",USD
+L0031,2026-09-23,Ivelle Pharmacy,INV-1226,Receipt INV-1226,"2,017.18",USD
+L0032,2026-09-24,Tolliver Bakery,INV-1224,Receipt INV-1224,"4,622.26",USD
+L0033,2026-09-28,Starbeck Electrical,INV-1232,Receipt INV-1232,"3,344.82",USD
+L0034,2026-09-29,Starbeck Electrical,INV-1231,Receipt INV-1231,254.97,USD

@@ -23,7 +23,9 @@ The scorer compares typed fields: sets of row ids, the match kind, and integer m
 4. **Difference accuracy:** for `amount_difference` groups, the produced difference equals the key's difference to the minor unit.
 5. **Money check:** for every run, bank total = matched bank total + open bank total, and the same for the ledger, recomputed from the rows. Any failure is a fail.
 6. **Cross-currency matches:** count of matches with rows in two currencies. Must be zero.
-7. **Needs review:** count of rows sent to review. Rows in review are not counted as matched; they count against recall, not against precision.
+7. **Undecidable rows:** the key lists rows that no reader could pair (two plain deposits of the same amount, two receipts of that amount, nothing in the text). The right output is `needs_review`. Any match made on them counts as a wrong match in precision.
+8. **Kind agreement:** for groups found, the share whose kind equals the key's kind. Reported, not part of the pass rule.
+9. **Needs review:** count of rows sent to review. Rows in review are not counted as matched; they count against recall, not against precision.
 
 ## Baseline
 
