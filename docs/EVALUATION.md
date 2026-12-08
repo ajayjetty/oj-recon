@@ -53,4 +53,6 @@ The engine with the model off must meet rules 1, 3, 4 and 5 on its own (it may l
 
 ## Results
 
-None yet. Results are added here with date, data, settings, cost and pass or fail, failures first.
+**2026-12-08, commit 67eed98, held-out set run once: PASSED.** Failures: none. Precision 1.000, recall 150 of 150, open-row recall 22 of 22, differences 16 of 16, 8 of 8 undecidable rows left for review, totals hold, 0 cross-currency matches, cost $0.0614. Model off: recall 134 of 150 with 0 wrong matches. Baseline: recall 63 of 150. Full tables and the development-set run in `METRICS.md`; raw scores in `eval/results/`.
+
+Limit of this result: the sets are made up by the same author as the engine, from the same kinds of events. Real bank exports are not measured.

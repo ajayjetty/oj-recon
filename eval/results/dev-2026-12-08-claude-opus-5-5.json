@@ -1,0 +1,697 @@
+{
+  "date": "2026-12-08",
+  "set": "dev",
+  "settings": {
+    "date_window_days": 5,
+    "amount_tolerance_minor": 0,
+    "max_group_size": 4,
+    "difference_max_pct": 3.5
+  },
+  "baseline": {
+    "groups_in_key": 97,
+    "matches_made": 42,
+    "groups_found": 42,
+    "wrong_matches": 0,
+    "group_precision": 1,
+    "group_recall": 0.4329896907216495,
+    "open_rows_in_key": 14,
+    "open_rows_listed": 14,
+    "open_row_recall": 1,
+    "difference_groups": 0,
+    "difference_correct": 0,
+    "difference_accuracy": 1,
+    "undecidable_rows": 4,
+    "undecidable_rows_in_review": 0,
+    "matches_on_undecidable_rows": 0,
+    "kind_agreement": 1,
+    "rejected_rows_listed": 1,
+    "rejected_rows_in_key": 1,
+    "rows_in_review": 0,
+    "cross_currency_matches": 0,
+    "money_check_holds": true,
+    "wrong": [],
+    "missed": [
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0086"
+        ],
+        "ledger": [
+          "L0083"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0092"
+        ],
+        "ledger": [
+          "L0093"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0053"
+        ],
+        "ledger": [
+          "L0046"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0093"
+        ],
+        "ledger": [
+          "L0088"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0042"
+        ],
+        "ledger": [
+          "L0025"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0108"
+        ],
+        "ledger": [
+          "L0110"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0056"
+        ],
+        "ledger": [
+          "L0056"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0076"
+        ],
+        "ledger": [
+          "L0075"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0048"
+        ],
+        "ledger": [
+          "L0033"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0031"
+        ],
+        "ledger": [
+          "L0016"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0008"
+        ],
+        "ledger": [
+          "L0006"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0066"
+        ],
+        "ledger": [
+          "L0062"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0009"
+        ],
+        "ledger": [
+          "L0007"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0110"
+        ],
+        "ledger": [
+          "L0100"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0104"
+        ],
+        "ledger": [
+          "L0094"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0063"
+        ],
+        "ledger": [
+          "L0057"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0038"
+        ],
+        "ledger": [
+          "L0022"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0109"
+        ],
+        "ledger": [
+          "L0101"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0022"
+        ],
+        "ledger": [
+          "L0009"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0094"
+        ],
+        "ledger": [
+          "L0086"
+        ]
+      },
+      {
+        "kind": "one_to_many",
+        "bank": [
+          "B0049"
+        ],
+        "ledger": [
+          "L0034",
+          "L0040",
+          "L0041"
+        ]
+      },
+      {
+        "kind": "one_to_many",
+        "bank": [
+          "B0023"
+        ],
+        "ledger": [
+          "L0014",
+          "L0017"
+        ]
+      },
+      {
+        "kind": "one_to_many",
+        "bank": [
+          "B0105"
+        ],
+        "ledger": [
+          "L0102",
+          "L0103",
+          "L0111"
+        ]
+      },
+      {
+        "kind": "one_to_many",
+        "bank": [
+          "B0064"
+        ],
+        "ledger": [
+          "L0058",
+          "L0063",
+          "L0068"
+        ]
+      },
+      {
+        "kind": "one_to_many",
+        "bank": [
+          "B0057"
+        ],
+        "ledger": [
+          "L0047",
+          "L0050",
+          "L0051",
+          "L0059"
+        ]
+      },
+      {
+        "kind": "one_to_many",
+        "bank": [
+          "B0050"
+        ],
+        "ledger": [
+          "L0042",
+          "L0048",
+          "L0052",
+          "L0053"
+        ]
+      },
+      {
+        "kind": "many_to_one",
+        "bank": [
+          "B0010",
+          "B0015",
+          "B0017"
+        ],
+        "ledger": [
+          "L0010"
+        ]
+      },
+      {
+        "kind": "many_to_one",
+        "bank": [
+          "B0024",
+          "B0032",
+          "B0039"
+        ],
+        "ledger": [
+          "L0026"
+        ]
+      },
+      {
+        "kind": "many_to_one",
+        "bank": [
+          "B0004",
+          "B0006",
+          "B0011"
+        ],
+        "ledger": [
+          "L0004"
+        ]
+      },
+      {
+        "kind": "many_to_one",
+        "bank": [
+          "B0054",
+          "B0058"
+        ],
+        "ledger": [
+          "L0060"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0077"
+        ],
+        "ledger": [
+          "L0076"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0025"
+        ],
+        "ledger": [
+          "L0018"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0097"
+        ],
+        "ledger": [
+          "L0095"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0106"
+        ],
+        "ledger": [
+          "L0104"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0107"
+        ],
+        "ledger": [
+          "L0097"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0033"
+        ],
+        "ledger": [
+          "L0027"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0034"
+        ],
+        "ledger": [
+          "L0028"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0078"
+        ],
+        "ledger": [
+          "L0077"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0040"
+        ],
+        "ledger": [
+          "L0035"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0035"
+        ],
+        "ledger": [
+          "L0036"
+        ]
+      },
+      {
+        "kind": "amount_difference",
+        "bank": [
+          "B0082"
+        ],
+        "ledger": [
+          "L0084"
+        ]
+      },
+      {
+        "kind": "reversal_pair_bank",
+        "bank": [
+          "B0071",
+          "B0083"
+        ],
+        "ledger": []
+      },
+      {
+        "kind": "reversal_pair_bank",
+        "bank": [
+          "B0080",
+          "B0084"
+        ],
+        "ledger": []
+      },
+      {
+        "kind": "reversal_pair_ledger",
+        "bank": [],
+        "ledger": [
+          "L0073",
+          "L0085"
+        ]
+      },
+      {
+        "kind": "reversal_pair_ledger",
+        "bank": [],
+        "ledger": [
+          "L0112",
+          "L0113"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0043"
+        ],
+        "ledger": [
+          "L0023"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0026"
+        ],
+        "ledger": [
+          "L0043"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0036"
+        ],
+        "ledger": [
+          "L0015"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0018"
+        ],
+        "ledger": [
+          "L0029"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0090"
+        ],
+        "ledger": [
+          "L0081"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0081"
+        ],
+        "ledger": [
+          "L0090"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0041"
+        ],
+        "ledger": [
+          "L0019"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0021"
+        ],
+        "ledger": [
+          "L0037"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0044"
+        ],
+        "ledger": [
+          "L0024"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0027"
+        ],
+        "ledger": [
+          "L0044"
+        ]
+      }
+    ]
+  },
+  "model_off": {
+    "groups_in_key": 97,
+    "matches_made": 87,
+    "groups_found": 87,
+    "wrong_matches": 0,
+    "group_precision": 1,
+    "group_recall": 0.8969072164948454,
+    "open_rows_in_key": 14,
+    "open_rows_listed": 14,
+    "open_row_recall": 1,
+    "difference_groups": 11,
+    "difference_correct": 11,
+    "difference_accuracy": 1,
+    "undecidable_rows": 4,
+    "undecidable_rows_in_review": 4,
+    "matches_on_undecidable_rows": 0,
+    "kind_agreement": 1,
+    "rejected_rows_listed": 1,
+    "rejected_rows_in_key": 1,
+    "rows_in_review": 24,
+    "cross_currency_matches": 0,
+    "money_check_holds": true,
+    "wrong": [],
+    "missed": [
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0043"
+        ],
+        "ledger": [
+          "L0023"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0026"
+        ],
+        "ledger": [
+          "L0043"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0036"
+        ],
+        "ledger": [
+          "L0015"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0018"
+        ],
+        "ledger": [
+          "L0029"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0090"
+        ],
+        "ledger": [
+          "L0081"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0081"
+        ],
+        "ledger": [
+          "L0090"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0041"
+        ],
+        "ledger": [
+          "L0019"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0021"
+        ],
+        "ledger": [
+          "L0037"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0044"
+        ],
+        "ledger": [
+          "L0024"
+        ]
+      },
+      {
+        "kind": "tolerance",
+        "bank": [
+          "B0027"
+        ],
+        "ledger": [
+          "L0044"
+        ]
+      }
+    ]
+  },
+  "model_on": {
+    "groups_in_key": 97,
+    "matches_made": 97,
+    "groups_found": 97,
+    "wrong_matches": 0,
+    "group_precision": 1,
+    "group_recall": 1,
+    "open_rows_in_key": 14,
+    "open_rows_listed": 14,
+    "open_row_recall": 1,
+    "difference_groups": 11,
+    "difference_correct": 11,
+    "difference_accuracy": 1,
+    "undecidable_rows": 4,
+    "undecidable_rows_in_review": 4,
+    "matches_on_undecidable_rows": 0,
+    "kind_agreement": 1,
+    "rejected_rows_listed": 1,
+    "rejected_rows_in_key": 1,
+    "rows_in_review": 4,
+    "cross_currency_matches": 0,
+    "money_check_holds": true,
+    "wrong": [],
+    "missed": [],
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "usage": {
+      "name": "claude-opus-5-5",
+      "calls": 6,
+      "input_tokens": 6016,
+      "output_tokens": 652,
+      "cost_usd": 0.037104
+    }
+  }
+}
