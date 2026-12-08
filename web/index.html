@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OJ Recon</title>
+<style>
+  :root { --bg: #fbfbfa; --fg: #1d1d1b; --muted: #6b6b66; --line: #e3e2dd; --card: #fff; --accent: #2f5d8a; --bad: #a3342b; --good: #2d6a3e; --warn: #8a5a00; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --fg: #ececea; --muted: #9b9b95; --line: #34332f; --card: #1f1f1d; --accent: #8db4dc; --bad: #e88a80; --good: #8fcf9f; --warn: #e2b55c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 28px 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 20px; }
+  .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  textarea { width: 100%; height: 150px; font: 12px/1.4 ui-monospace, Menlo, monospace; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+  button { background: var(--accent); color: var(--bg); border: 0; border-radius: 6px; padding: 8px 16px; font-weight: 600; cursor: pointer; }
+  button.plain { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .tile b { display: block; font-size: 22px; } .tile span { color: var(--muted); font-size: 13px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ok { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .err { color: var(--bad); font-weight: 600; }
+  small { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>OJ Recon</h1>
+  <p class="lead">Match a bank statement to a ledger. Every mismatch is listed with the file and line it came from. Nothing is posted to any ledger. The demo files are made up.</p>
+
+  <div class="files">
+    <div><label for="bank">Bank statement (CSV)</label><textarea id="bank" spellcheck="false"></textarea></div>
+    <div><label for="ledger">Ledger (CSV)</label><textarea id="ledger" spellcheck="false"></textarea></div>
+    <div><label for="settings">Column map and matching settings (JSON)</label><textarea id="settings" spellcheck="false"></textarea></div>
+  </div>
+  <div class="bar">
+    <button id="run">Reconcile</button>
+    <button class="plain" id="demo">Load the demo files</button>
+    <label style="font-weight:400"><input type="checkbox" id="model"> Read messy descriptions with the model</label>
+    <small id="modelnote"></small>
+  </div>
+  <div id="out"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const digits = { JPY: 0, KRW: 0, BHD: 3, KWD: 3, OMR: 3, JOD: 3 };
+const money = (m) => { if (!m) return ""; const d = digits[m.currency] ?? 2; const v = (m.minor / 10 ** d).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); return v + " " + m.currency; };
+const LABEL = { in_bank_not_ledger: "In the bank, not in the ledger", in_ledger_not_bank: "In the ledger, not in the bank", amount_difference: "Matched with a difference", needs_review: "Needs a person to choose", rejected_row: "Row could not be read" };
+const KIND = { exact: "Same amount, same day", tolerance: "Same amount, within the date window", one_to_many: "One bank line, several ledger entries", many_to_one: "Several bank lines, one ledger entry", amount_difference: "Bank side lower by a fee or charge", reversal_pair_bank: "Payment and its return, bank only", reversal_pair_ledger: "Entry and its reversal, ledger only" };
+const REASON = { several_equal_answers: "two or more pairings are equal on amount and date", model_chose_none: "the descriptions did not say which pairing is right", model_pick_refused: "a model pick failed the check", too_many_options_to_list: "too many possible pairings to list" };
+
+async function loadDemo() {
+  const r = await fetch("/api/demo-files").then((x) => x.json());
+  $("bank").value = r.bank; $("ledger").value = r.ledger; $("settings").value = r.settings;
+  $("model").disabled = !r.model_available;
+  $("modelnote").textContent = r.model_available ? "" : "Model off: no key where the page runs, so ambiguous rows go to review.";
+}
+
+async function run() {
+  $("out").innerHTML = "<p>Working...</p>";
+  const res = await fetch("/api/run", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank: $("bank").value, ledger: $("ledger").value, settings: $("settings").value, use_model: $("model").checked }) });
+  const j = await res.json();
+  if (j.error) { $("out").innerHTML = `<p class="err">${esc(j.error)}</p>`; return; }
+  const r = j.result; const n = (k) => r.mismatches.filter((m) => m.kind === k).length;
+  let h = `<h2>Result</h2><div class="tiles">
+    <div class="tile"><b>${r.matches.length}</b><span>matched groups</span></div>
+    <div class="tile"><b>${n("in_bank_not_ledger")}</b><span>in the bank only</span></div>
+    <div class="tile"><b>${n("in_ledger_not_bank")}</b><span>in the ledger only</span></div>
+    <div class="tile"><b>${n("amount_difference")}</b><span>with a difference</span></div>
+    <div class="tile"><b>${n("needs_review")}</b><span>for a person to choose</span></div>
+    <div class="tile"><b class="${r.totals.holds ? "ok" : "bad"}">${r.totals.holds ? "Holds" : "Fails"}</b><span>totals check</span></div>
+  </div>`;
+  if (r.model.calls) h += `<p><small>Model ${esc(r.model.name)}: ${r.model.calls} calls, $${r.model.cost_usd.toFixed(4)}.</small></p>`;
+  h += `<h2>Mismatches</h2><div class="wrap"><table><tr><th>What</th><th class="num">Amount</th><th>Rows (file, line)</th><th>Note</th></tr>`;
+  for (const m of r.mismatches) {
+    const rows = m.rows.map((x) => `${esc(x.side)} ${esc(x.id || "row")} <small>(${esc(x.file)} line ${x.line})</small>`).join("<br>");
+    const note = m.review ? `${esc(REASON[m.review.reason])}. Options: ${m.review.options.map((o) => `${o.option}) bank ${esc(o.bank.join("+") || "none")} with ledger ${esc(o.ledger.join("+") || "none")}`).join("; ")}` : m.rejected ? `${esc(m.rejected.field)}: ${esc(m.rejected.problem)}, read "${esc(m.rejected.raw)}"` : "";
+    h += `<tr><td>${esc(LABEL[m.kind])}</td><td class="num">${money(m.amount)}</td><td>${rows}</td><td>${note}</td></tr>`;
+  }
+  h += `</table></div><h2>Matches</h2><div class="wrap"><table><tr><th>How</th><th>Bank</th><th>Ledger</th><th class="num">Bank total</th><th class="num">Difference</th><th class="num">Days apart</th><th>Decided by</th></tr>`;
+  for (const m of r.matches) {
+    const ev = m.model_evidence ? `<br><small>read "${esc(m.model_evidence.bank_words)}" as ${esc(m.model_evidence.ledger_field)}${m.model_evidence.words_found_in_description ? "" : ' <span class="warn">(words not found in the description)</span>'}</small>` : "";
+    h += `<tr><td>${esc(KIND[m.kind])}</td><td>${m.bank_rows.map((x) => esc(x.id)).join(", ") || "none"}</td><td>${m.ledger_rows.map((x) => esc(x.id)).join(", ") || "none"}</td><td class="num">${money(m.bank_total)}</td><td class="num ${m.difference.minor ? "warn" : ""}">${money(m.difference)}</td><td class="num">${m.date_gap_days}</td><td>${m.decided_by === "model" ? "Model reading, checked by code" : "Code"}${ev}</td></tr>`;
+  }
+  h += `</table></div>`;
+  $("out").innerHTML = h;
+}
+$("demo").onclick = loadDemo; $("run").onclick = run;
+loadDemo();
+</script>
+</body>
+</html>

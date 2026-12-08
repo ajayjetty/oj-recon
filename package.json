@@ -13,7 +13,7 @@
     "eval": "node eval/run.ts",
     "demo": "node web/server.ts",
     "check": "tsc --noEmit",
-    "test": "node --test --test-concurrency=1 test/"
+    "test": "node --test --test-concurrency=1 test/*.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.12.0",
