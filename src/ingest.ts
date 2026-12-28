@@ -65,7 +65,9 @@ export function ingest(text: string, file: string, side: Side, cfg: SideConfig):
       if ((dRaw === "") === (cRaw === "")) { reject("amount", dRaw === "" ? "debit_and_credit_both_empty" : "debit_and_credit_both_filled", `${dRaw}|${cRaw}`); continue; }
       const a = parseAmount(dRaw || cRaw, currency, cfg.decimal);
       if (!a.ok) { reject(dRaw ? "debit" : "credit", a.problem, dRaw || cRaw); continue; }
-      minor = dRaw ? -Math.abs(a.minor) : Math.abs(a.minor);
+      // The column already gives the direction, so a minus sign is ambiguous: refuse it, never guess.
+      if (a.minor < 0) { reject(dRaw ? "debit" : "credit", "negative_figure", dRaw || cRaw); continue; }
+      minor = dRaw ? -a.minor : a.minor;
     }
     if (cfg.flip_sign) minor = -minor;
     if (minor === 0) { reject("amount", "zero_amount", get(c.amount ?? c.debit)); continue; }

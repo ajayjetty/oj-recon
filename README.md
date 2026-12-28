@@ -73,7 +73,7 @@ Then open http://127.0.0.1:4317/. It loads the made-up demo files; press Reconci
 }
 ```
 
-- Amounts: one signed column, or debit and credit columns. `(1,234.56)` and `-1,234.56` both read as negative. Set `"decimal": ","` for `1.234,56`. Money into the bank is positive on both sides; set `"flip_sign": true` on a ledger that records it the other way.
+- Amounts: one signed column, or debit and credit columns. `(1,234.56)` and `-1,234.56` both read as negative. Debit and credit columns take positive figures only; a row with a negative one is rejected. Set `"decimal": ","` for `1.234,56`. Money into the bank is positive on both sides; set `"flip_sign": true` on a ledger that records it the other way.
 - Dates: `YYYY-MM-DD`, `YYYY/MM/DD`, `DD/MM/YYYY`, `MM/DD/YYYY`, `DD.MM.YYYY` or `DD-MM-YYYY`. The format is never guessed.
 - `amount_tolerance_minor`: how many minor units (cents) apart two amounts may be and still match. `difference_max_pct`: the largest fee or charge, as a percent of the ledger amount, for a match with a difference.
 

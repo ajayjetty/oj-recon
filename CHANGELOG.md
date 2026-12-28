@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: a negative figure in a debit or credit column lost its sign, so a reversed deposit was read as money in. The row is now rejected as `negative_figure` (#5).
+
 ## 0.1.0 (2026-12-08)
 
 First version.

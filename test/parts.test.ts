@@ -55,6 +55,13 @@ test("ingest types rows and reports every bad row with its line", () => {
   assert.ok(missing.header_problems.length >= 2);
 });
 
+test("ingest rejects a negative figure in a debit or credit column", () => {
+  const text = "Date,Debit,Credit\n2026-11-01,,-100.00\n2026-11-01,-5.00,\n2026-11-01,(5.00),\n2026-11-01,,100.00\n";
+  const r = ingest(text, "bank.csv", "bank", { columns: { date: "Date", debit: "Debit", credit: "Credit" }, date_format: "YYYY-MM-DD", currency: "USD" });
+  assert.deepEqual(r.rows.map((x) => x.amount.minor), [10000]);
+  assert.deepEqual(r.rejected.map((x) => [x.line, x.field, x.problem]), [[2, "credit", "negative_figure"], [3, "debit", "negative_figure"], [4, "debit", "negative_figure"]]);
+});
+
 let n = 0;
 const row = (side: "bank" | "ledger", date: string, minor: number, currency = "USD"): Row => {
   const d = parseDate(date, "YYYY-MM-DD");
