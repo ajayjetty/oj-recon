@@ -51,6 +51,7 @@ export function ingest(text: string, file: string, side: Side, cfg: SideConfig):
   for (const rec of records.slice(1)) {
     const get = (name?: string) => (name === undefined ? "" : (rec.cells[col(name)] ?? "").trim());
     const reject = (field: string, problem: string, raw: string) => rejected.push({ side, file, line: rec.line, field, problem, raw });
+    if (rec.cells.length !== header.length) { reject("row", rec.cells.length > header.length ? "extra_cells" : "missing_cells", rec.cells.join(",")); continue; }
     const currency = (c.currency !== undefined ? get(c.currency) : cfg.currency!).toUpperCase();
     if (!/^[A-Z]{3}$/.test(currency)) { reject("currency", "not_an_iso_code", currency); continue; }
     const date = parseDate(get(c.date), cfg.date_format);

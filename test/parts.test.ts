@@ -55,6 +55,17 @@ test("ingest types rows and reports every bad row with its line", () => {
   assert.ok(missing.header_problems.length >= 2);
 });
 
+test("rows with wrong cell count are rejected with file and line instead of truncating amounts", () => {
+  const cfg = { columns: { id: "id", date: "date", amount: "amount", description: "description" }, date_format: "YYYY-MM-DD" as const, currency: "USD" };
+  const csv = "id,date,amount,description\nB1,2026-11-01,1,234.56,ACME\nB2,2026-11-02,50.00\nB3,2026-11-03,75.00,OK\n";
+  const r = ingest(csv, "bank.csv", "bank", cfg);
+  assert.deepEqual(r.rows.map((x) => [x.id, x.amount.minor]), [["B3", 7500]]);
+  assert.deepEqual(r.rejected.map((x) => [x.file, x.line, x.problem]), [
+    ["bank.csv", 2, "extra_cells"],
+    ["bank.csv", 3, "missing_cells"],
+  ]);
+});
+
 let n = 0;
 const row = (side: "bank" | "ledger", date: string, minor: number, currency = "USD"): Row => {
   const d = parseDate(date, "YYYY-MM-DD");
