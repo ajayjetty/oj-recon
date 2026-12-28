@@ -27,6 +27,20 @@ test("amounts are read digit by digit into minor units", () => {
   assert.equal(formatMoney({ minor: 5, currency: "USD" }), "0.05 USD");
 });
 
+test("misplaced group separators are rejected as not_a_figure and stop the row", () => {
+  for (const bad of ["12,50", "1,23,4", "1,2,3", "1 2 3", "1,234 567", ",123", "123,"]) {
+    assert.deepEqual(parseAmount(bad, "USD"), { ok: false, problem: "not_a_figure" });
+  }
+  assert.deepEqual(parseAmount("12.50", "EUR", ","), { ok: false, problem: "not_a_figure" });
+  assert.deepEqual(parseAmount("1 234,56", "EUR", ","), { ok: true, minor: 123456 });
+  assert.deepEqual(parseAmount("12,345,678.90", "USD"), { ok: true, minor: 1234567890 });
+
+  const cfg = { columns: { id: "id", date: "date", amount: "amount" }, date_format: "YYYY-MM-DD" as const, currency: "USD" };
+  const r = ingest('id,date,amount\nB1,2026-11-01,"12,50"\nB2,2026-11-02,"1,250.00"\n', "bank.csv", "bank", cfg);
+  assert.deepEqual(r.rows.map((x) => [x.id, x.amount.minor]), [["B2", 125000]]);
+  assert.deepEqual(r.rejected.map((x) => [x.file, x.line, x.field, x.problem, x.raw]), [["bank.csv", 2, "amount", "not_a_figure", "12,50"]]);
+});
+
 test("dates follow the stated format and are never guessed", () => {
   const a = parseDate("03/04/2026", "DD/MM/YYYY");
   const b = parseDate("03/04/2026", "MM/DD/YYYY");

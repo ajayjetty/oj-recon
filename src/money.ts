@@ -24,6 +24,10 @@ export function parseAmount(raw: string, currency: string, decimal: "." | "," = 
   const group = decimal === "." ? "," : ".";
   const parts = s.split(decimal);
   if (parts.length > 2) return { ok: false, problem: "not_a_figure" };
+  const grouped = decimal === "." ? /^\d{1,3}(?:,\d{3})+$/ : /^\d{1,3}(?:\.\d{3})+$/;
+  if (!/^\d+$/.test(parts[0]) && !grouped.test(parts[0]) && !/^\d{1,3}(?: \d{3})+$/.test(parts[0])) {
+    return { ok: false, problem: "not_a_figure" };
+  }
   const whole = parts[0].split(group).join("").split(" ").join("");
   const frac = parts[1] ?? "";
   if (!/^\d+$/.test(whole) || (parts.length === 2 && !/^\d+$/.test(frac))) return { ok: false, problem: "not_a_figure" };
