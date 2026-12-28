@@ -36,6 +36,7 @@ export function ingest(text: string, file: string, side: Side, cfg: SideConfig):
   const header_problems: string[] = [];
   if (!DATE_FORMATS.includes(cfg.date_format)) header_problems.push(`date_format "${cfg.date_format}" is not one of ${DATE_FORMATS.join(", ")}`);
   if (records.length === 0) return { rows, rejected, header_problems: [...header_problems, "file is empty"] };
+  if (records[0].problem) header_problems.push(`header has ${records[0].problem.replace("_", " ")} on line ${records[0].line}`);
   const header = records[0].cells.map((h) => h.trim());
   const col = (name?: string): number => (name === undefined ? -1 : header.indexOf(name));
   const c = cfg.columns;
@@ -51,6 +52,7 @@ export function ingest(text: string, file: string, side: Side, cfg: SideConfig):
   for (const rec of records.slice(1)) {
     const get = (name?: string) => (name === undefined ? "" : (rec.cells[col(name)] ?? "").trim());
     const reject = (field: string, problem: string, raw: string) => rejected.push({ side, file, line: rec.line, field, problem, raw });
+    if (rec.problem) { reject("csv", rec.problem, rec.cells.join(",")); continue; }
     const currency = (c.currency !== undefined ? get(c.currency) : cfg.currency!).toUpperCase();
     if (!/^[A-Z]{3}$/.test(currency)) { reject("currency", "not_an_iso_code", currency); continue; }
     const date = parseDate(get(c.date), cfg.date_format);

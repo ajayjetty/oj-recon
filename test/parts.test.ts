@@ -55,6 +55,21 @@ test("ingest types rows and reports every bad row with its line", () => {
   assert.ok(missing.header_problems.length >= 2);
 });
 
+test("stray or unclosed quotes stop that row with file and line without swallowing rows", () => {
+  const cfg = { columns: { id: "id", date: "date", amount: "amount", description: "description" }, date_format: "YYYY-MM-DD" as const, currency: "USD" };
+  const stray = ingest('id,date,amount,description\nB1,2026-11-01,10.00,OK\nB2,2026-11-02,20.00,PIPE 12" STEEL\nB3,2026-11-03,3000.00,NEXT ROW\nB4,2026-11-04,4000.00,LAST ROW\n', "bank.csv", "bank", cfg);
+  assert.deepEqual(stray.rows.map((x) => [x.id, x.amount.minor]), [["B1", 1000], ["B3", 300000], ["B4", 400000]]);
+  assert.deepEqual(stray.rejected.map((x) => [x.file, x.line, x.problem]), [["bank.csv", 3, "stray_quote"]]);
+
+  const trailing = ingest('id,date,amount,description\nB1,2026-11-01,10.00,"OK"extra\nB2,2026-11-02,20.00,GOOD\n', "bank.csv", "bank", cfg);
+  assert.deepEqual(trailing.rows.map((x) => x.id), ["B2"]);
+  assert.deepEqual(trailing.rejected.map((x) => [x.file, x.line, x.problem]), [["bank.csv", 2, "stray_quote"]]);
+
+  const unclosed = ingest('id,date,amount,description\nB1,2026-11-01,10.00,OK\nB2,2026-11-02,20.00,"UNCLOSED\n', "bank.csv", "bank", cfg);
+  assert.deepEqual(unclosed.rows.map((x) => x.id), ["B1"]);
+  assert.deepEqual(unclosed.rejected.map((x) => [x.file, x.line, x.problem]), [["bank.csv", 3, "unclosed_quote"]]);
+});
+
 let n = 0;
 const row = (side: "bank" | "ledger", date: string, minor: number, currency = "USD"): Row => {
   const d = parseDate(date, "YYYY-MM-DD");
