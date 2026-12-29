@@ -93,3 +93,21 @@ test("demo page serves and runs the demo files", async () => {
     server.close();
   }
 });
+
+test("demo page refuses requests that come from another site", async () => {
+  const server = makeServer().listen(0, "127.0.0.1");
+  await new Promise((ok) => server.once("listening", ok));
+  const port = (server.address() as { port: number }).port;
+  try {
+    const files = await fetch(`http://127.0.0.1:${port}/api/demo-files`).then((x) => x.json());
+    const body = JSON.stringify(files);
+    const same = await fetch(`http://127.0.0.1:${port}/api/run`, { method: "POST", body, headers: { origin: `http://127.0.0.1:${port}` } });
+    assert.equal(same.status, 200);
+    const other = await fetch(`http://127.0.0.1:${port}/api/run`, { method: "POST", body, headers: { origin: "https://example.test" } });
+    assert.equal(other.status, 403);
+    const nullOrigin = await fetch(`http://127.0.0.1:${port}/api/run`, { method: "POST", body, headers: { origin: "null" } });
+    assert.equal(nullOrigin.status, 403);
+  } finally {
+    server.close();
+  }
+});
