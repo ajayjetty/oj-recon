@@ -45,14 +45,14 @@ function validateSideConfig(side: unknown, name: string): asserts side is SideCo
     );
   }
 
-if (
-  typeof side.date_format !== "string" ||
-  !DATE_FORMATS.includes(side.date_format as DateFormat)
-) {
-  throw new SetupError(
-    `settings "${name}.date_format" must be one of ${DATE_FORMATS.join(", ")}.`,
-  );
-}
+  if (
+    typeof side.date_format !== "string" ||
+    !DATE_FORMATS.includes(side.date_format as DateFormat)
+  ) {
+    throw new SetupError(
+      `settings "${name}.date_format" must be one of ${DATE_FORMATS.join(", ")}.`,
+    );
+  }
 
   if (
     side.currency !== undefined &&
@@ -105,7 +105,11 @@ function validateRunSettings(value: unknown): asserts value is RunSettings {
   validateSideConfig(value.bank, "bank");
   validateSideConfig(value.ledger, "ledger");
 
-  if (value.matching !== undefined && !isRecord(value.matching)) {
+  if (
+    value.matching !== undefined &&
+    value.matching !== null &&
+    !isRecord(value.matching)
+  ) {
     throw new SetupError('settings "matching" must be an object.');
   }
 }
@@ -116,10 +120,10 @@ export function loadSettings(path: string): RunSettings {
   try {
     contents = readFileSync(path, "utf8");
   } catch (e) {
-    if (e instanceof Error && "code" in e) {
-      throw new SetupError(`Cannot read settings file "${path}": ${e.message}`);
+    if (e instanceof Error && "code" in e && e.code === "ENOENT") {
+      throw new SetupError(`Settings file "${path}" was not found.`);
     }
-    throw e;
+    throw new SetupError(`Could not read settings file "${path}".`);
   }
 
   let parsed: unknown;

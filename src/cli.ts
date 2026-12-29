@@ -13,12 +13,10 @@ function readInputFile(path: string, label: string): string {
   try {
     return readFileSync(path, "utf8");
   } catch (e) {
-    if (e instanceof Error && "code" in e) {
-      throw new SetupError(
-        `Cannot read ${label} file "${path}": ${e.message}`,
-      );
+    if (e instanceof Error && "code" in e && e.code === "ENOENT") {
+      throw new SetupError(`${label} file "${path}" was not found.`);
     }
-    throw e;
+    throw new SetupError(`Could not read ${label} file "${path}".`);
   }
 }
 

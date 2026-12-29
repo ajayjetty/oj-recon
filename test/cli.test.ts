@@ -1,4 +1,3 @@
-
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -53,7 +52,7 @@ test("missing settings file produces a friendly error", () => {
   ]);
 
   assert.equal(result.status, 2);
-  assert.match(result.output, /Cannot run: Cannot read settings file/);
+  assert.match(result.output, /Settings file "missing-settings.json" was not found/);
   assert.doesNotMatch(result.output, /at loadSettings/);
 });
 
@@ -107,7 +106,7 @@ test("missing bank CSV produces a friendly error", () => {
   ]);
 
   assert.equal(result.status, 2);
-  assert.match(result.output, /Cannot read bank CSV file/);
+  assert.match(result.output, /bank CSV file "missing-bank.csv" was not found/);
   assert.doesNotMatch(result.output, /at readFileSync/);
 });
 
@@ -119,6 +118,6 @@ test("missing ledger CSV produces a friendly error", () => {
   ]);
 
   assert.equal(result.status, 2);
-  assert.match(result.output, /Cannot read ledger CSV file/);
+  assert.match(result.output, /ledger CSV file "missing-ledger.csv" was not found/);
   assert.doesNotMatch(result.output, /at readFileSync/);
 });
