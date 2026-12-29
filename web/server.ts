@@ -21,10 +21,21 @@ const body = (req: IncomingMessage): Promise<string> =>
     req.on("error", fail);
   });
 
+// The page is for this machine only: refuse a request whose Host is not the local address, and a request
+// that a browser sends from another site (its Origin differs from the page's own address).
+function fromThisPage(req: IncomingMessage): boolean {
+  const host = req.headers.host ?? "";
+  if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host)) return false;
+  const origin = req.headers.origin;
+  if (origin === undefined) return true;
+  try { return new URL(origin).host === host; } catch { return false; }
+}
+
 export function makeServer() {
   return createServer(async (req, res) => {
     const send = (code: number, type: string, text: string) => { res.writeHead(code, { "content-type": type }); res.end(text); };
     try {
+      if (!fromThisPage(req)) return send(403, "text/plain", "refused: this page only answers requests from itself");
       if (req.method === "GET" && req.url === "/") return send(200, "text/html; charset=utf-8", page);
       if (req.method === "GET" && req.url === "/api/demo-files") {
         const d = join(root, "data", "demo");
