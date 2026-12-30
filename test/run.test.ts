@@ -93,3 +93,26 @@ test("demo page serves and runs the demo files", async () => {
     server.close();
   }
 });
+
+test("model failure preserves code matches and sends ambiguous rows to review", async () => {
+  const { b, l, s } = load("dev");
+
+  const failingChooser: Chooser = {
+    name: "failing-model",
+    async choose() {
+      throw new Error("Model API unavailable");
+    },
+  };
+
+  const r = await reconcile(b.rows, l.rows, [...b.rejected, ...l.rejected], s, failingChooser, new Trace());
+  assert.ok(r.matches.some((m) => m.decided_by === "code"));
+
+  const failedGroup = r.mismatches.find((m) => m.kind === "needs_review");
+  assert.ok(failedGroup);
+
+  if (failedGroup?.kind === "needs_review") {
+    assert.equal(failedGroup.review?.reason, "model_error");
+  }
+
+  assert.ok(r.totals.holds);
+});

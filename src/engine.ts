@@ -80,6 +80,7 @@ export async function reconcile(bankRows: Row[], ledgerRows: Row[], rejected: Re
     if (evidence) m.model_evidence = evidence;
     matches.push(m);
   };
+
   const hold = (g: Group, reason: ReviewReason, options: { option: number; proposal: Proposal }[]) => {
     for (const r of g.rows) taken.add(rowKey(r));
     review.push({
@@ -97,7 +98,23 @@ export async function reconcile(bankRows: Row[], ledgerRows: Row[], rejected: Re
     for (const g of res.ambiguous) {
       const options = g.proposals.map((proposal, i) => ({ option: i + 1, proposal }));
       if (g.reason === "too_many_options_to_list") { hold(g, g.reason, options); trace.add({ step: "review", pass: n, reason: g.reason, rows: g.rows.map((r) => r.id) }); continue; }
-      const reply = await chooser.choose({ rows: g.rows, options });
+
+      let reply: Awaited<ReturnType<Chooser["choose"]>>;
+      try {
+        reply = await chooser.choose({ rows: g.rows, options });
+      } catch (e) {
+        const message = e instanceof Error ? e.message : String(e);
+        trace.add({
+          step: "model_error",
+          pass: n,
+          model: chooser.name,
+          rows: g.rows.map((r) => r.id),
+          error: message,
+        });
+        hold(g, "model_error", options);
+        continue;
+      }
+
       if (reply.usage) {
         usage.calls++; usage.input_tokens += reply.usage.input_tokens; usage.output_tokens += reply.usage.output_tokens; usage.cost_usd += reply.usage.cost_usd;
       }
