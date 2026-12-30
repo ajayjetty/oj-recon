@@ -86,7 +86,8 @@ export type ReviewReason =
   | "several_equal_answers"
   | "model_chose_none"
   | "model_pick_refused"
-  | "too_many_options_to_list";
+  | "too_many_options_to_list"
+  | "model_error";
 
 export interface Settings {
   date_window_days: number;
