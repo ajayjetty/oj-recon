@@ -105,3 +105,25 @@ test("resolve accepts a unique best cover and holds equal answers for review", (
   assert.equal(one.ambiguous.length, 0);
   assert.deepEqual(one.accepted.map((p) => [p.bank[0].id, p.ledger[0].id]).sort(), [[b3.id, l3.id], [b4.id, l4.id]].sort());
 });
+
+test("resolve sends dense clusters to review instead of overflowing the stack", () => {
+  const bank100 = Array.from({ length: 100 }, () => row("bank", "2026-11-01", 4900));
+  const ledger100 = Array.from({ length: 100 }, () => row("ledger", "2026-11-01", 4900));
+  const normalBank = row("bank", "2026-11-01", 12345);
+  const normalLedger = row("ledger", "2026-11-01", 12345);
+  const dense = resolve(passOneToOne([...bank100, normalBank], [...ledger100, normalLedger], s));
+  assert.equal(dense.accepted.length, 1);
+  assert.equal(dense.accepted[0].bank[0].id, normalBank.id);
+  assert.equal(dense.accepted[0].ledger[0].id, normalLedger.id);
+  assert.equal(dense.ambiguous.length, 1);
+  assert.equal(dense.ambiguous[0].reason, "too_many_options_to_list");
+  assert.equal(dense.ambiguous[0].rows.length, 200);
+
+  const batchBank = [row("bank", "2026-11-01", 19600)];
+  const batchLedger = Array.from({ length: 30 }, () => row("ledger", "2026-11-01", 4900));
+  const batch = resolve(passGroups(batchBank, batchLedger, s));
+  assert.equal(batch.accepted.length, 0);
+  assert.equal(batch.ambiguous.length, 1);
+  assert.equal(batch.ambiguous[0].reason, "too_many_options_to_list");
+  assert.equal(batch.ambiguous[0].rows.length, 31);
+});

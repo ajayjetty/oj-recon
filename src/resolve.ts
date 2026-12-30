@@ -52,30 +52,39 @@ export function groupProposals(proposals: Proposal[]): Group[] {
 export function bestCovers(g: Group): Proposal[][] | null {
   const ps = g.proposals;
   const sizes = ps.map((p) => rowsOf(p).length);
+  const proposalKeys = ps.map((p) => rowsOf(p).map(rowKey));
+  const suffix = new Array<number>(ps.length + 1).fill(0);
+  for (let i = ps.length - 1; i >= 0; i--) suffix[i] = suffix[i + 1] + sizes[i];
   let best = 0;
   let covers: Proposal[][] = [];
   let steps = 0;
   const used = new Set<string>();
   const chosen: Proposal[] = [];
-  const walk = (i: number, covered: number): boolean => {
-    if (++steps > SEARCH_STEPS) return false;
-    let room = 0;
-    for (let j = i; j < ps.length; j++) room += sizes[j];
-    if (covered + room < best) return true;
-    if (i === ps.length) {
-      if (covered > best) { best = covered; covers = [[...chosen]]; }
-      else if (covered === best && covers.length < 2) covers.push([...chosen]);
-      return true;
+  const stack: { i: number; covered: number; undo?: boolean }[] = [{ i: 0, covered: 0 }];
+  while (stack.length > 0) {
+    const frame = stack.pop()!;
+    if (frame.undo) {
+      chosen.pop();
+      for (const k of proposalKeys[frame.i]) used.delete(k);
+      continue;
     }
-    const keys = rowsOf(ps[i]).map(rowKey);
+    if (++steps > SEARCH_STEPS) return null;
+    if (frame.covered + suffix[frame.i] < best) continue;
+    if (frame.i === ps.length) {
+      if (frame.covered > best) { best = frame.covered; covers = [[...chosen]]; }
+      else if (frame.covered === best && covers.length < 2) covers.push([...chosen]);
+      continue;
+    }
+    stack.push({ i: frame.i + 1, covered: frame.covered });
+    const keys = proposalKeys[frame.i];
     if (keys.every((k) => !used.has(k))) {
-      keys.forEach((k) => used.add(k)); chosen.push(ps[i]);
-      if (!walk(i + 1, covered + sizes[i])) return false;
-      chosen.pop(); keys.forEach((k) => used.delete(k));
+      for (const k of keys) used.add(k);
+      chosen.push(ps[frame.i]);
+      stack.push({ i: frame.i, covered: 0, undo: true });
+      stack.push({ i: frame.i + 1, covered: frame.covered + sizes[frame.i] });
     }
-    return walk(i + 1, covered);
-  };
-  return walk(0, 0) ? covers : null;
+  }
+  return covers;
 }
 
 export function resolve(proposals: Proposal[]): Resolution {
