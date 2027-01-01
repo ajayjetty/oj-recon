@@ -12,7 +12,7 @@ export interface ReconResult {
   mismatches: Mismatch[];
   totals: Totals;
   settings: Settings;
-  model: { name: string; calls: number; input_tokens: number; output_tokens: number; cost_usd: number };
+  model: { name: string; calls: number; input_tokens: number; output_tokens: number; cost_usd: number | null };
 }
 
 export interface Totals {
@@ -72,7 +72,19 @@ export async function reconcile(bankRows: Row[], ledgerRows: Row[], rejected: Re
   const open = (rows: Row[]) => rows.filter((r) => !taken.has(rowKey(r)));
   const matches: Match[] = [];
   const review: Mismatch[] = [];
-  const usage = { name: chooser.name, calls: 0, input_tokens: 0, output_tokens: 0, cost_usd: 0 };
+  const usage: {
+    name: string;
+    calls: number;
+    input_tokens: number;
+    output_tokens: number;
+    cost_usd: number | null;
+  } = {
+    name: chooser.name,
+    calls: 0,
+    input_tokens: 0,
+    output_tokens: 0,
+    cost_usd: 0,
+  };
 
   const accept = (p: Proposal, decided: "code" | "model", evidence?: Match["model_evidence"]) => {
     for (const r of [...p.bank, ...p.ledger]) taken.add(rowKey(r));
@@ -99,7 +111,9 @@ export async function reconcile(bankRows: Row[], ledgerRows: Row[], rejected: Re
       if (g.reason === "too_many_options_to_list") { hold(g, g.reason, options); trace.add({ step: "review", pass: n, reason: g.reason, rows: g.rows.map((r) => r.id) }); continue; }
       const reply = await chooser.choose({ rows: g.rows, options });
       if (reply.usage) {
-        usage.calls++; usage.input_tokens += reply.usage.input_tokens; usage.output_tokens += reply.usage.output_tokens; usage.cost_usd += reply.usage.cost_usd;
+        usage.calls++; usage.input_tokens += reply.usage.input_tokens; usage.output_tokens += reply.usage.output_tokens; usage.cost_usd = usage.cost_usd === null || reply.usage.cost_usd === null
+          ? null
+          : usage.cost_usd + reply.usage.cost_usd;
       }
       // Code checks every pick: the option exists, picks do not share a row, the pass rule holds.
       const used = new Set<string>();

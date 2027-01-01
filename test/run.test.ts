@@ -47,7 +47,41 @@ const keyChooser = (key: Key): Chooser => ({
     return { picks, none_reason: picks.length ? null : "no clue", usage: { model: "stand-in", input_tokens: 0, output_tokens: 0, cost_usd: 0 }, schema_ok: true };
   },
 });
+test("unknown model cost preserves usage counts during reconciliation", async () => {
+  const { b, l, key, s } = load("dev");
+  const base = keyChooser(key);
 
+  const unknownCostChooser: Chooser = {
+    name: "unknown-cost",
+    async choose(req) {
+      const reply = await base.choose(req);
+      return {
+        ...reply,
+        usage: {
+          model: "unknown-model",
+          input_tokens: 123,
+          output_tokens: 45,
+          cost_usd: null,
+        },
+      };
+    },
+  };
+
+  const r = await reconcile(
+    b.rows,
+    l.rows,
+    [...b.rejected, ...l.rejected],
+    s,
+    unknownCostChooser,
+    new Trace(),
+  );
+
+  assert.ok(r.model.calls > 0);
+  assert.equal(r.model.input_tokens, r.model.calls * 123);
+  assert.equal(r.model.output_tokens, r.model.calls * 45);
+  assert.equal(r.model.cost_usd, null);
+  assert.ok(r.totals.holds);
+});
 test("dev set, right picks: every group found, undecidable rows still in review", async () => {
   const { b, l, key, currencies, s } = load("dev");
   const r = await reconcile(b.rows, l.rows, [...b.rejected, ...l.rejected], s, keyChooser(key), new Trace());

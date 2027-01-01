@@ -79,7 +79,7 @@ async function run() {
     <div class="tile"><b>${n("needs_review")}</b><span>for a person to choose</span></div>
     <div class="tile"><b class="${r.totals.holds ? "ok" : "bad"}">${r.totals.holds ? "Holds" : "Fails"}</b><span>totals check</span></div>
   </div>`;
-  if (r.model.calls) h += `<p><small>Model ${esc(r.model.name)}: ${r.model.calls} calls, $${r.model.cost_usd.toFixed(4)}.</small></p>`;
+  if (r.model.calls) h += `<p><small>Model ${esc(r.model.name)}: ${r.model.calls} calls, ${r.model.cost_usd === null ? "cost unknown" : `$${r.model.cost_usd.toFixed(4)}`}.</small></p>`;
   h += `<h2>Mismatches</h2><div class="wrap"><table><tr><th>What</th><th class="num">Amount</th><th>Rows (file, line)</th><th>Note</th></tr>`;
   for (const m of r.mismatches) {
     const rows = m.rows.map((x) => `${esc(x.side)} ${esc(x.id || "row")} <small>(${esc(x.file)} line ${x.line})</small>`).join("<br>");

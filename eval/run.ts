@@ -51,7 +51,7 @@ if (values.model) {
   const on = await runEngine(anthropicChooser(values.model, values.effort as "low" | "medium" | "high"), "model-on");
   const onScore = score(on, key, currencies);
   console.log(line(`engine, ${values.model}`, onScore));
-  console.log(`model: ${on.model.calls} calls, ${on.model.input_tokens} input tokens, ${on.model.output_tokens} output tokens, $${on.model.cost_usd.toFixed(4)}`);
+  console.log(`model: ${on.model.calls} calls, ${on.model.input_tokens} input tokens, ${on.model.output_tokens} output tokens, ${on.model.cost_usd === null ? "cost unknown" : `$${on.model.cost_usd.toFixed(4)}`}`);
   record.model_on = { ...onScore, model: values.model, effort: values.effort, usage: on.model };
 }
 const file = join("eval/results", `${values.set}-${stamp}-${values.model ?? "model-off"}.json`);

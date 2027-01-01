@@ -47,7 +47,9 @@ try {
   writeOutputs(values.out!, r);
   const n = (k: string) => r.mismatches.filter((m) => m.kind === k).length;
   console.log(`${r.matches.length} matched groups; ${n("in_bank_not_ledger")} bank only, ${n("in_ledger_not_bank")} ledger only, ${n("amount_difference")} with a difference, ${n("needs_review")} for review, ${n("rejected_row")} rows not read.`);
-  console.log(`Totals check ${r.totals.holds ? "holds" : "FAILS"}.${r.model.calls ? ` Model ${r.model.name}: ${r.model.calls} calls, $${r.model.cost_usd.toFixed(4)}.` : ""} Written to ${values.out}/`);
+  console.log(
+    `Totals check ${r.totals.holds ? "holds" : "FAILS"}.${r.model.calls ? ` Model ${r.model.name}: ${r.model.calls} calls, ${r.model.cost_usd === null ? "cost unknown" : `$${r.model.cost_usd.toFixed(4)}`}.` : ""} Written to ${values.out}/`
+  );
   if (!r.totals.holds) process.exit(1);
 } catch (e) {
   if (e instanceof SetupError) { console.error(`Cannot run: ${e.message}`); process.exit(2); }

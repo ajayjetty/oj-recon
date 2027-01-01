@@ -14,7 +14,7 @@ export interface ChoiceRequest {
 export interface ChoiceReply {
   picks: { option: number; bank_words: string; ledger_field: string }[];
   none_reason: string | null;
-  usage: { model: string; input_tokens: number; output_tokens: number; cost_usd: number } | null;
+  usage: { model: string; input_tokens: number; output_tokens: number; cost_usd: number | null } | null;
   schema_ok: boolean;
   schema_problem?: string;
 }
@@ -53,6 +53,16 @@ const PRICES: Record<string, { input: number; output: number }> = {
   "claude-sonnet-5-5": { input: 2, output: 10 },
   "claude-haiku-5-5": { input: 0.1, output: 0.5 },
 };
+export function estimateCostUsd(
+  model: string,
+  inputTokens: number,
+  outputTokens: number,
+): number | null {
+  const price = PRICES[model];
+  return price
+    ? (inputTokens * price.input + outputTokens * price.output) / 1e6
+    : null;
+}
 
 function describe(req: ChoiceRequest): string {
   const row = (r: Row) => r.side === "bank"
@@ -76,12 +86,15 @@ export function anthropicChooser(model = "claude-opus-5-5", effort: "low" | "med
         output_config: { effort, format: zodOutputFormat(Reply) },
         messages: [{ role: "user", content: describe(req) }],
       });
-      const price = PRICES[model];
       const usage = {
         model,
         input_tokens: res.usage.input_tokens,
         output_tokens: res.usage.output_tokens,
-        cost_usd: price ? (res.usage.input_tokens * price.input + res.usage.output_tokens * price.output) / 1e6 : NaN,
+        cost_usd: estimateCostUsd(
+          model,
+          res.usage.input_tokens,
+          res.usage.output_tokens,
+        ),
       };
       if (res.stop_reason === "refusal" || res.stop_reason === "max_tokens" || res.parsed_output == null) {
         return { picks: [], none_reason: null, usage, schema_ok: false, schema_problem: `stop_reason ${res.stop_reason}` };

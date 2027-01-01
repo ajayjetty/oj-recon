@@ -43,7 +43,13 @@ export function reportMd(r: ReconResult): string {
   out.push(`Matched: ${r.matches.length} groups (${r.matches.filter((m) => m.decided_by === "model").length} chosen with the model's reading of descriptions, every one re-checked by code).`);
   out.push(`Mismatches: ${count("in_bank_not_ledger")} in the bank only, ${count("in_ledger_not_bank")} in the ledger only, ${count("amount_difference")} with a difference, ${count("needs_review")} for review, ${count("rejected_row")} rows not read.`);
   out.push(`Totals check: ${r.totals.holds ? "holds" : "FAILS"} (every row is in exactly one place, and all = matched + open + review for each currency).`);
-  if (r.model.calls) out.push(`Model: ${r.model.name}, ${r.model.calls} calls, ${r.model.input_tokens} input and ${r.model.output_tokens} output tokens, $${r.model.cost_usd.toFixed(4)}.`);
+  if (r.model.calls) {
+    const cost = r.model.cost_usd === null
+      ? "cost unknown"
+      : `$${r.model.cost_usd.toFixed(4)}`;
+
+    out.push(`Model: ${r.model.name}, ${r.model.calls} calls, ${r.model.input_tokens} input and ${r.model.output_tokens} output tokens, ${cost}.`);
+  }
   out.push("", "Nothing was posted to any ledger.", "");
   for (const kind of ["in_bank_not_ledger", "in_ledger_not_bank", "amount_difference", "needs_review", "rejected_row"] as const) {
     const ms = r.mismatches.filter((m) => m.kind === kind);
