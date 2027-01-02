@@ -3,7 +3,7 @@
 import type { Money } from "./types.ts";
 
 // Minor-unit digits per ISO 4217 currency. Not listed means 2.
-const DIGITS: Record<string, number> = {
+export const DIGITS: Record<string, number> = {
   JPY: 0, KRW: 0, VND: 0, CLP: 0, ISK: 0, UGX: 0, XAF: 0, XOF: 0,
   BHD: 3, KWD: 3, OMR: 3, JOD: 3, TND: 3, LYD: 3, IQD: 3,
 };

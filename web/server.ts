@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { runFiles, SetupError, type RunSettings } from "../src/run.ts";
+import { DIGITS } from "../src/money.ts";
 import { anthropicChooser, noModel } from "../src/model.ts";
 import { mismatchesCsv, reportMd } from "../src/report.ts";
 import { Trace } from "../src/trace.ts";
@@ -41,7 +42,7 @@ export function makeServer() {
         if (input.use_model && !process.env.ANTHROPIC_API_KEY) return send(400, "application/json", JSON.stringify({ error: "The model needs ANTHROPIC_API_KEY set where the page runs." }));
         const trace = new Trace();
         const r = await runFiles({ text: input.bank, file: "bank.csv" }, { text: input.ledger, file: "ledger.csv" }, cfg, input.use_model ? anthropicChooser() : noModel, trace);
-        return send(200, "application/json", JSON.stringify({ result: r, report: reportMd(r), csv: mismatchesCsv(r), trace: trace.events }));
+        return send(200, "application/json", JSON.stringify({ result: r, report: reportMd(r), csv: mismatchesCsv(r), trace: trace.events, currency_digits: DIGITS }));
       }
       send(404, "text/plain", "not found");
     } catch (e) {

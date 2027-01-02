@@ -2,7 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 import { ingest } from "../src/ingest.ts";
+import { formatMoney } from "../src/money.ts";
 import { reconcile } from "../src/engine.ts";
 import { noModel, type Chooser } from "../src/model.ts";
 import { loadSettings } from "../src/run.ts";
@@ -89,6 +91,42 @@ test("demo page serves and runs the demo files", async () => {
     assert.ok(res.result.matches.length > 0);
     const bad = await fetch(`http://127.0.0.1:${port}/api/run`, { method: "POST", body: JSON.stringify({ ...files, settings: '{"bank":{"columns":{"date":"nope","amount":"x"},"date_format":"YYYY-MM-DD","currency":"USD"},"ledger":{"columns":{"date":"date","amount":"amount","currency":"currency"},"date_format":"YYYY-MM-DD"}}' }) });
     assert.equal(bad.status, 400);
+  } finally {
+    server.close();
+  }
+});
+
+test("demo page formats CLP, VND, and TND using minor-unit digits from src/money.ts", async () => {
+  const server = makeServer().listen(0, "127.0.0.1");
+  await new Promise((ok) => server.once("listening", ok));
+  const port = (server.address() as { port: number }).port;
+  try {
+    const html = await fetch(`http://127.0.0.1:${port}/`).then((x) => x.text());
+    const dMatch = html.match(/(?:const|let) digits = \{[^}]*\};/);
+    const mMatch = html.match(/const money = .*?;\r?\n/);
+    assert.ok(dMatch && mMatch, "expected digits and money helpers in web/index.html");
+    for (const [currency, bankAmt, ledgerAmt] of [
+      ["CLP", "5000", "7000"],
+      ["VND", "25000", "30000"],
+      ["TND", "12.345", "15.000"],
+    ] as const) {
+      const settings = JSON.stringify({
+        bank: { columns: { id: "id", date: "date", amount: "amount" }, date_format: "YYYY-MM-DD", currency },
+        ledger: { columns: { id: "id", date: "date", amount: "amount" }, date_format: "YYYY-MM-DD", currency },
+      });
+      const res = await fetch(`http://127.0.0.1:${port}/api/run`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ bank: `id,date,amount\nB1,2026-11-01,${bankAmt}\n`, ledger: `id,date,amount\nL1,2026-11-20,${ledgerAmt}\n`, settings }),
+      }).then((x) => x.json()) as { result: { mismatches: { kind: string; amount: { minor: number; currency: string } }[] }; currency_digits?: Record<string, number> };
+      const digitsSrc = res.currency_digits ? `let digits = ${JSON.stringify(res.currency_digits)};` : dMatch[0];
+      const moneyFn = runInNewContext(`${digitsSrc}\n${mMatch[0]}\nmoney;`) as (m: { minor: number; currency: string }) => string;
+      const bm = res.result.mismatches.find((m) => m.kind === "in_bank_not_ledger")!.amount;
+      const lm = res.result.mismatches.find((m) => m.kind === "in_ledger_not_bank")!.amount;
+      assert.equal(moneyFn(bm), formatMoney(bm));
+      assert.equal(moneyFn(lm), formatMoney(lm));
+    }
+    assert.ok(html.includes("j.currency_digits"), "expected web/index.html to use currency_digits from /api/run");
   } finally {
     server.close();
   }

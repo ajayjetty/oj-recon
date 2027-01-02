@@ -52,7 +52,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const digits = { JPY: 0, KRW: 0, BHD: 3, KWD: 3, OMR: 3, JOD: 3 };
+let digits = {};
 const money = (m) => { if (!m) return ""; const d = digits[m.currency] ?? 2; const v = (m.minor / 10 ** d).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); return v + " " + m.currency; };
 const LABEL = { in_bank_not_ledger: "In the bank, not in the ledger", in_ledger_not_bank: "In the ledger, not in the bank", amount_difference: "Matched with a difference", needs_review: "Needs a person to choose", rejected_row: "Row could not be read" };
 const KIND = { exact: "Same amount, same day", tolerance: "Same amount, within the date window", one_to_many: "One bank line, several ledger entries", many_to_one: "Several bank lines, one ledger entry", amount_difference: "Bank side lower by a fee or charge", reversal_pair_bank: "Payment and its return, bank only", reversal_pair_ledger: "Entry and its reversal, ledger only" };
@@ -70,6 +70,7 @@ async function run() {
   const res = await fetch("/api/run", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank: $("bank").value, ledger: $("ledger").value, settings: $("settings").value, use_model: $("model").checked }) });
   const j = await res.json();
   if (j.error) { $("out").innerHTML = `<p class="err">${esc(j.error)}</p>`; return; }
+  digits = j.currency_digits ?? {};
   const r = j.result; const n = (k) => r.mismatches.filter((m) => m.kind === k).length;
   let h = `<h2>Result</h2><div class="tiles">
     <div class="tile"><b>${r.matches.length}</b><span>matched groups</span></div>
