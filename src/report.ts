@@ -52,7 +52,16 @@ export function reportMd(r: ReconResult): string {
     for (const m of ms) {
       const rows = m.rows.map((x) => `${x.side} ${x.id || "row"} (${x.file} line ${x.line})`).join("; ");
       const amt = m.amount ? `${formatMoney(m.amount)}: ` : "";
-      const extra = m.review ? `. ${REASON[m.review.reason]}; options: ${m.review.options.map((o) => `${o.option}) bank ${o.bank.join("+") || "none"} with ledger ${o.ledger.join("+") || "none"}`).join(", ")}` : m.rejected ? `. ${m.rejected.field}: ${m.rejected.problem}, read "${m.rejected.raw}"` : "";
+      let extra = "";
+      if (m.review) {
+        const { options } = m.review;
+        const format = (o: (typeof options)[number]) => `${o.option}) bank ${o.bank.join("+") || "none"} with ledger ${o.ledger.join("+") || "none"}`;
+        const shown = options.slice(0, 10).map(format).join(", ");
+        const more = options.length > 10 ? `, and ${options.length - 10} more, all in matches.json` : "";
+        extra = `. ${REASON[m.review.reason]}; options: ${shown}${more}`;
+      } else if (m.rejected) {
+        extra = `. ${m.rejected.field}: ${m.rejected.problem}, read "${m.rejected.raw}"`;
+      }
       out.push(`- ${amt}${rows}${extra}`);
     }
     out.push("");

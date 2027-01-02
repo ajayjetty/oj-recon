@@ -7,6 +7,8 @@ import { ingest } from "../src/ingest.ts";
 import { passDifference, passGroups, passOneToOne, passReversal } from "../src/passes.ts";
 import { resolve } from "../src/resolve.ts";
 import { DEFAULT_SETTINGS, type Row } from "../src/types.ts";
+import { reportMd } from "../src/report.ts";
+import type { ReconResult } from "../src/engine.ts";
 
 test("amounts are read digit by digit into minor units", () => {
   assert.deepEqual(parseAmount("1,234.56", "USD"), { ok: true, minor: 123456 });
@@ -62,6 +64,48 @@ const row = (side: "bank" | "ledger", date: string, minor: number, currency = "U
   return { side, id: `${side === "bank" ? "B" : "L"}${++n}`, file: `${side}.csv`, line: n, date: d.iso, day: d.day, amount: { minor, currency }, description: "" };
 };
 const s = DEFAULT_SETTINGS;
+
+test("report lists at most ten review options and points to matches.json for the rest", () => {
+  const reportWithOptions = (count: number) => {
+    const result: ReconResult = {
+      matches: [],
+      mismatches: [{
+        kind: "needs_review",
+        rows: [{ side: "bank", file: "bank.csv", line: 2, id: "B1" }],
+        review: {
+          reason: "several_equal_answers",
+          options: Array.from({ length: count }, (_, i) => ({
+            option: i + 1,
+            kind: "exact",
+            bank: [`B${i + 1}`],
+            ledger: [`L${i + 1}`],
+          })),
+        },
+      }],
+      totals: { by_currency: [], every_row_once: true, holds: true },
+      settings: s,
+      model: { name: "none", calls: 0, input_tokens: 0, output_tokens: 0, cost_usd: 0 },
+    };
+    return reportMd(result);
+  };
+
+  const tenOptions = reportWithOptions(10);
+  assert.ok(tenOptions.includes("10) bank B10 with ledger L10"));
+  assert.ok(!tenOptions.includes("more, all in matches.json"));
+
+  const elevenOptions = reportWithOptions(11);
+  assert.ok(elevenOptions.includes("10) bank B10 with ledger L10"));
+  assert.ok(!elevenOptions.includes("11) bank B11 with ledger L11"));
+  assert.ok(elevenOptions.includes(", and 1 more, all in matches.json"));
+
+  const denseOptions = reportWithOptions(27405);
+  assert.ok(denseOptions.includes("10) bank B10 with ledger L10"));
+  assert.ok(!denseOptions.includes("11) bank B11 with ledger L11"));
+  assert.ok(!denseOptions.includes("27405) bank B27405 with ledger L27405"));
+  assert.ok(denseOptions.includes(", and 27395 more, all in matches.json"));
+  const reviewLine = denseOptions.split("\n").find((l) => l.includes("bank B1 (bank.csv line 2)")) ?? "";
+  assert.ok(reviewLine.length < 400);
+});
 
 test("pass 1 never crosses currency or sign, and respects the window", () => {
   const b = [row("bank", "2026-03-10", 5000), row("bank", "2026-03-10", -5000), row("bank", "2026-03-10", 7000, "EUR")];
